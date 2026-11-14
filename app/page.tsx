@@ -100,7 +100,6 @@ export default function Home() {
             className="fade-in mt-4 text-pretty text-sm leading-relaxed text-[color:var(--ink-mid)]"
             style={{ animationDelay: "50ms" }}
           >
-            <strong className="font-medium text-[color:var(--ink-fg)]">I&rsquo;m looking for my next role.</strong>{" "}
             Reach out on{" "}
             <SoundLink
               href="https://t.me/sarthakxv"
