@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata, siteDescription } from "@/lib/metadata";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
@@ -22,7 +23,7 @@ import socials from "@/content/socials.json";
 // const photoItems = photos as Photo[];
 const workItems = work as WorkItem[];
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: "Sarthak Verma",
   description: siteDescription,
   path: "/",
@@ -57,14 +58,23 @@ export default function Home() {
             className="fade-in mt-3 text-sm text-[color:var(--ink-soft)]"
             style={{ animationDelay: "30ms" }}
           >
-            Previously Head of Engineering @{" "}
+            Currently building{" "}
             <SoundLink
-              href="https://gold.fi"
+              href="https://calls.money"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
             >
-              Gold.fi
+              calls.money
+            </SoundLink>
+            {" & "}
+            <SoundLink
+              href="https://gigaprowl.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              gigaprowl
             </SoundLink>
             {" · "}
             <SoundLink
