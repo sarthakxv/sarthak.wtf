@@ -98,7 +98,16 @@ export default function Home() {
             I&rsquo;m a senior engineer and founder with ~5 years taking DeFi
             and AI products 0→1. I&rsquo;ve built RWA products, perp DEXes, and
             an agentic DeFi aggregator. I build across the stack and like
-            owning both engineering and product decisions.
+            owning both engineering and product decisions. I also co-hosted{" "}
+            <SoundLink
+              href="https://vynehouse.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              Vyne House
+            </SoundLink>
+            , a 3-week builder residency in Goa within Edge City.
           </p>
           <p
             className="fade-in mt-4 text-pretty text-sm leading-relaxed text-[color:var(--ink-mid)]"
