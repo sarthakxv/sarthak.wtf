@@ -198,9 +198,11 @@ export default function Home() {
                           github
                         </a>
                       )}
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        view
-                      </a>
+                      {"href" in item && (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                          view
+                        </a>
+                      )}
                     </span>
                   }
                 />

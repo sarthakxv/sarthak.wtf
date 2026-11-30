@@ -1,6 +1,13 @@
 [
-  { "title": "Super Contra", "href": "https://contra.sarthakxv.com", "github": "https://github.com/sarthakxv/super-contra" },
+  { "title": "WhatRajuThinks", "github": "https://github.com/sarthakxv/whatrajuthinks" },
+  { "title": "Contra in Browser", "href": "https://contra.sarthakxv.com", "github": "https://github.com/sarthakxv/super-contra" },
+  { "title": "Keel Extension", "github": "https://github.com/sarthakxv/keel-extension" },
+  { "title": "Cine Roulette", "href": "https://tmdb-spin.vercel.app", "github": "https://github.com/sarthakxv/tmdb-spin" },
+  { "title": "Jev HUD", "href": "https://jevhud.vercel.app", "github": "https://github.com/sarthakxv/jev-hud" },
+  { "title": "Piblo", "href": "https://piblo.sarthakxv.com/", "github": "https://github.com/sarthakxv/piblo" },
+  { "title": "TheBlackBay", "href": "https://theblackbay.sarthakxv.com/", "github": "https://github.com/sarthakxv/the-black-bay" },
+  { "title": "HyperTape", "github": "https://github.com/sarthakxv/hypertape" },
+  { "title": "ZeroTerminal", "href": "https://zerodha-terminal.vercel.app", "github": "https://github.com/sarthakxv/zerodha-terminal" },
   { "title": "xaut.cool", "href": "https://xaut-cool.vercel.app/" },
-  { "title": "DefiLens", "href": "http://x.com/snapbamfun" },
   { "title": "Stash", "href": "/stash" }
 ]
