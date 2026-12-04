@@ -31,6 +31,7 @@ export const metadata: Metadata = pageMetadata({
 
 const linkClass =
   "underline decoration-dotted decoration-current/30 underline-offset-4 text-[color:var(--ink-fg)] hover:decoration-current/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 rounded-sm";
+const unavailableLinkClass = `${linkClass} pointer-events-none opacity-20`;
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
@@ -193,15 +194,19 @@ export default function Home() {
                   left={<span className="text-[color:var(--ink-fg)]">{item.title}</span>}
                   right={
                     <span className="inline-flex gap-3">
-                      {"github" in item && (
+                      {"github" in item && item.github ? (
                         <a href={item.github} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${item.title} on GitHub`}>
                           github
                         </a>
+                      ) : item.href !== "/stash" && (
+                        <span role="link" aria-disabled="true" className={unavailableLinkClass}>github</span>
                       )}
-                      {"href" in item && (
+                      {"href" in item && item.href ? (
                         <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                           view
                         </a>
+                      ) : (
+                        <span role="link" aria-disabled="true" className={unavailableLinkClass}>view</span>
                       )}
                     </span>
                   }
