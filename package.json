@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/test-*.mjs",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
     "gen-depth": "node scripts/gen-depth.mjs"
   },
   "dependencies": {
