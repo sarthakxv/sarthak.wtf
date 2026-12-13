@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { SoundLink } from "@/components/ui/SoundLink";
@@ -14,18 +14,6 @@ const CuratedCanvas = dynamic(
   () => import("./CuratedCanvas").then((m) => m.CuratedCanvas),
   { ssr: false },
 );
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
-}
 
 export function CuratedView() {
   const params = useSearchParams();

@@ -82,13 +82,9 @@ export function CommitGraph() {
   );
 
   useEffect(() => {
-    if (reduced) {
-      setMounted(true);
-      return;
-    }
     const id = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(id);
-  }, [reduced]);
+  }, []);
 
   // Clamp tooltip horizontal offsets so edge tooltips don't overflow the row.
   useLayoutEffect(() => {
@@ -148,7 +144,7 @@ export function CommitGraph() {
                 className={`w-full rounded-[3px] ${levelClass(day.level)}`}
                 style={{
                   height: 20,
-                  transform: mounted
+                  transform: reduced || mounted
                     ? isHovered
                       ? "scaleY(1.6) translateY(-2px)"
                       : "scaleY(1)"

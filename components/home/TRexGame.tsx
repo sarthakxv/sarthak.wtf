@@ -55,12 +55,15 @@ export function TRexGame() {
   }, [state]);
 
   useEffect(() => {
-    try {
-      const saved = Number(window.localStorage.getItem("sarthak.dino.hi") ?? "0");
-      if (Number.isFinite(saved)) setHi(saved);
-    } catch {
-      /* ignore */
-    }
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = Number(window.localStorage.getItem("sarthak.dino.hi") ?? "0");
+        if (Number.isFinite(saved)) setHi(saved);
+      } catch {
+        // Storage is optional.
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   useEffect(() => {
