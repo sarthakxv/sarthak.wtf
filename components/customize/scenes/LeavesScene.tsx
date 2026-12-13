@@ -1,8 +1,15 @@
+"use client";
+
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
 export function LeavesScene({ intense = false }: { intense?: boolean }) {
+  const reduced = useReducedMotion();
   return (
     <video
-      src="/leaves.mp4"
-      autoPlay
+      key={reduced ? "poster" : "video"}
+      poster="/leaves-poster.jpg"
+      src={reduced ? undefined : "/leaves.mp4"}
+      autoPlay={!reduced}
       loop
       muted
       playsInline

@@ -84,7 +84,7 @@ export function TRexGame() {
     let groundOffset = 0;
     let introStarted = false;
     let introT = 0;
-    let inView = true;
+    let inView = false;
     let raf = 0;
 
     const gapFor = (spd: number) =>
@@ -183,14 +183,6 @@ export function TRexGame() {
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) inView = e.isIntersecting;
-      },
-      { threshold: 0.2 },
-    );
-    if (wrapperRef.current) obs.observe(wrapperRef.current);
 
     // Physics constants are tuned in "per 60fps frame" units; dt rescales
     // each tick so the game runs at the same real-time speed on 120Hz+
@@ -345,7 +337,19 @@ export function TRexGame() {
       frame += dt;
     };
 
-    raf = requestAnimationFrame(tick);
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting === inView) continue;
+        inView = entry.isIntersecting;
+        if (inView) {
+          last = 0;
+          raf = requestAnimationFrame(tick);
+        } else {
+          cancelAnimationFrame(raf);
+        }
+      }
+    });
+    if (wrapperRef.current) obs.observe(wrapperRef.current);
 
     return () => {
       cancelAnimationFrame(raf);

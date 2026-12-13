@@ -39,19 +39,3 @@ export const jetbrains = localFont({
   fallback: ["monospace"],
   adjustFontFallback: false,
 });
-
-// Reading serif for long-form essays (app/writing/**).
-export const spectral = localFont({
-  src: [
-    { path: "../public/assets/Spectral-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/assets/Spectral-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../public/assets/Spectral-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "../public/assets/Spectral-Italic.woff2", weight: "400", style: "italic" },
-    { path: "../public/assets/Spectral-MediumItalic.woff2", weight: "500", style: "italic" },
-    { path: "../public/assets/Spectral-SemiBoldItalic.woff2", weight: "600", style: "italic" },
-  ],
-  variable: "--font-spectral",
-  display: "swap",
-  fallback: ["serif"],
-  adjustFontFallback: "Times New Roman",
-});

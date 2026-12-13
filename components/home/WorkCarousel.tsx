@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { playClick } from "@/lib/sound";
 
 export type WorkItem = {
@@ -25,6 +26,9 @@ type Layer = {
 
 export function WorkCarousel({ items }: { items: WorkItem[] }) {
   const reduced = useReducedMotion();
+  const card = useRef<HTMLDivElement>(null);
+  const visible = useInView(card);
+  const [hovered, setHovered] = useState(false);
   const [idx, setIdx] = useState(0);
   const keyRef = useRef(2);
   const [layers, setLayers] = useState<Layer[]>(() => [
@@ -35,14 +39,6 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
   const advance = useCallback(() => {
     const nextIdx = (idx + 1) % items.length;
     const newIdx = (nextIdx + 1) % items.length;
-    if (reduced) {
-      setLayers([
-        { key: keyRef.current++, item: items[nextIdx], exiting: false },
-        { key: keyRef.current++, item: items[newIdx], exiting: false },
-      ]);
-      setIdx(nextIdx);
-      return;
-    }
     const newKey = keyRef.current++;
     setLayers((prev) => [
       { ...prev[0], exiting: true },
@@ -50,12 +46,13 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
       { key: newKey, item: items[newIdx], exiting: false },
     ]);
     setIdx(nextIdx);
-  }, [idx, items, reduced]);
+  }, [idx, items]);
 
   useEffect(() => {
+    if (!visible || hovered || reduced) return;
     const t = setInterval(advance, ADVANCE_MS);
     return () => clearInterval(t);
-  }, [advance]);
+  }, [advance, visible, hovered, reduced]);
 
   const handleAnimEnd = (layer: Layer) => {
     if (!layer.exiting) return;
@@ -64,6 +61,9 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
 
   return (
     <div
+      ref={card}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       className="group/card relative w-full aspect-video rounded-lg overflow-hidden bg-neutral-100 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_2px_6px_rgba(0,0,0,0.04)] hover:shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300"
       style={{ isolation: "isolate", transform: "translateZ(0)" }}
     >
@@ -78,7 +78,7 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
               zIndex,
               opacity: isQueued ? 0 : 1,
               willChange: "transform",
-              animation: layer.exiting && !reduced ? EXIT_ANIM : undefined,
+              animation: layer.exiting ? EXIT_ANIM : undefined,
             }}
             onAnimationEnd={() => handleAnimEnd(layer)}
           >

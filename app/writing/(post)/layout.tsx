@@ -1,10 +1,27 @@
 "use client";
 
+import localFont from "next/font/local";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { SoundLink } from "@/components/ui/SoundLink";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Footer } from "@/components/home/Footer";
+
+// Reading serif for long-form essays (app/writing/**).
+const spectral = localFont({
+  src: [
+    { path: "../../../public/assets/Spectral-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../../public/assets/Spectral-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../../../public/assets/Spectral-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "../../../public/assets/Spectral-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../../../public/assets/Spectral-MediumItalic.woff2", weight: "500", style: "italic" },
+    { path: "../../../public/assets/Spectral-SemiBoldItalic.woff2", weight: "600", style: "italic" },
+  ],
+  variable: "--font-spectral",
+  display: "swap",
+  fallback: ["serif"],
+  adjustFontFallback: "Times New Roman",
+});
 
 function CopyLink() {
   const [copied, setCopied] = useState(false);
@@ -38,7 +55,7 @@ export default function WritingLayout({
   return (
     <main
       data-surface="paper"
-      className="relative min-h-screen bg-[color:var(--bg-base)] text-[color:var(--ink-fg)]"
+      className={`${spectral.variable} relative min-h-screen bg-[color:var(--bg-base)] text-[color:var(--ink-fg)]`}
     >
       {/* Frosted top scrim over the clean reading surface. */}
       <div

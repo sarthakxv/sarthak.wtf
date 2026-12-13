@@ -23,10 +23,11 @@ export function CuratedView() {
 
   return (
     <main className="relative min-h-screen" style={{ background: "var(--bg-base)" }}>
-      {/* Persistent canvas layer: mounted once, focuses the selected item. */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <CuratedCanvas item={item} reducedMotion={reducedMotion} />
-      </div>
+      {item && (
+        <div className="pointer-events-none fixed inset-0 z-0">
+          <CuratedCanvas item={item} reducedMotion={reducedMotion} />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-xl px-6 py-16">
         <SoundLink
