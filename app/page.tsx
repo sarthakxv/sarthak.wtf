@@ -79,9 +79,8 @@ export default function Home() {
             </SoundLink>
             {" · "}
             <SoundLink
-              href="https://drive.google.com/file/d/1i1EyfEH8r4ocQcDc3wP1s0H5a-8cWzYG/view"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/resume.pdf"
+              nativeNavigation
               sound="click"
               on="click"
               className={`inline-flex items-center gap-0.5 ${linkClass}`}

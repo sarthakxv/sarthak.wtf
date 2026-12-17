@@ -17,6 +17,8 @@ type SoundLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   on?: "hover" | "click";
   /** Scroll behavior for next/link. */
   scroll?: boolean;
+  /** Use a regular anchor for destinations such as static files. */
+  nativeNavigation?: boolean;
 };
 
 /**
@@ -28,14 +30,15 @@ type SoundLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
  * Client Component props." Routing every interactive link through this keeps
  * that boundary in one place.
  *
- * Internal hrefs ("/…", "#…") route through next/link to preserve client-side
- * navigation and prefetch; external and mailto: hrefs render a plain anchor.
+ * Internal hrefs ("/…", "#…") use next/link by default. External hrefs,
+ * mailto: hrefs, and links with nativeNavigation render a regular anchor.
  */
 export function SoundLink({
   href,
   children,
   sound = "tick",
   on = "hover",
+  nativeNavigation = false,
   onMouseEnter,
   onClick,
   ...props
@@ -52,7 +55,7 @@ export function SoundLink({
   };
 
   const internal = href.startsWith("/") || href.startsWith("#");
-  if (internal) {
+  if (internal && !nativeNavigation) {
     return (
       <Link
         href={href}
