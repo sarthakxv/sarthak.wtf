@@ -9,9 +9,10 @@ export type CuratedItem = {
   category: string;
   acquired: string;
   image: string;
+  draft?: boolean;
 };
 
-export const curatedItems = data as CuratedItem[];
+export const curatedItems: CuratedItem[] = data.filter((item: CuratedItem) => !item.draft);
 
 export function getCuratedItem(slug: string | null | undefined): CuratedItem | undefined {
   if (!slug) return undefined;
