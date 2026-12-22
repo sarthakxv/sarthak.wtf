@@ -16,6 +16,14 @@
     "link": "https://gigaprowl.com"
   },
   {
+    "title": "TheBlackBay",
+    "role": "Side project",
+    "period": "Aug 2026 - Present",
+    "summary": "built a torrent search engine that lets you filter releases by resolution and codec, compare seeder counts, and copy magnet links. Connect a self-hosted Webtor instance to preview files and stream video in your browser.",
+    "image": "/work/theblackbay-cover.webp",
+    "link": "https://theblackbay.sarthakxv.com/"
+  },
+  {
     "title": "Vyne House",
     "role": "Co-host, with Edge City",
     "period": "Oct - Nov 2026",
