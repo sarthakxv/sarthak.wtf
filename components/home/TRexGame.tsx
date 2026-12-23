@@ -158,7 +158,6 @@ export function TRexGame() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (!inView) return;
-      if (document.activeElement?.tagName === "INPUT") return;
       if (e.code === "Space" || e.code === "ArrowUp") {
         e.preventDefault();
         jump();
@@ -173,16 +172,23 @@ export function TRexGame() {
       if (e.code === "Space" || e.code === "ArrowUp") endJump();
       else if (e.code === "ArrowDown") duck = false;
     };
+    const onBlur = () => {
+      endJump();
+      duck = false;
+    };
     const onPointerDown = (e: PointerEvent) => {
       e.preventDefault();
+      canvas.focus({ preventScroll: true });
       jump();
     };
     const onPointerUp = () => endJump();
 
     canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("keydown", onKeyDown);
+    canvas.addEventListener("keyup", onKeyUp);
+    canvas.addEventListener("blur", onBlur);
     window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
 
     // Physics constants are tuned in "per 60fps frame" units; dt rescales
     // each tick so the game runs at the same real-time speed on 120Hz+
@@ -354,9 +360,11 @@ export function TRexGame() {
     return () => {
       cancelAnimationFrame(raf);
       canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("keydown", onKeyDown);
+      canvas.removeEventListener("keyup", onKeyUp);
+      canvas.removeEventListener("blur", onBlur);
       window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
       obs.disconnect();
     };
   }, []);
@@ -372,7 +380,7 @@ export function TRexGame() {
           ref={canvasRef}
           width={W}
           height={H}
-          className="block w-full bg-transparent cursor-pointer select-none outline-none focus:outline-none focus-visible:outline-none"
+          className="block w-full bg-transparent cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
           style={{ imageRendering: "pixelated", height: "auto", touchAction: "none" }}
           aria-label="Press space or tap to jump, down arrow to duck"
           tabIndex={0}
@@ -390,7 +398,7 @@ export function TRexGame() {
               G A M E &nbsp; O V E R
             </span>
             <span className="text-[10px] tracking-[0.2em] uppercase text-[color:var(--ink-soft)]">
-              press space to restart
+              press space or tap to restart
             </span>
           </div>
         )}
