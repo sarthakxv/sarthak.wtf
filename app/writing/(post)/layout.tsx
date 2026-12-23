@@ -23,27 +23,57 @@ const spectral = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+type CopyState =
+  | { status: "idle" | "copying" | "copied" }
+  | { status: "manual"; url: string };
+
 function CopyLink() {
-  const [copied, setCopied] = useState(false);
+  const [copy, setCopy] = useState<CopyState>({ status: "idle" });
 
   useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), 2000);
+    if (copy.status !== "copied") return;
+    const id = setTimeout(() => setCopy({ status: "idle" }), 2000);
     return () => clearTimeout(id);
-  }, [copied]);
+  }, [copy]);
+
+  async function copyLink() {
+    const url = window.location.href;
+    setCopy({ status: "copying" });
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopy({ status: "copied" });
+    } catch {
+      setCopy({ status: "manual", url });
+    }
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        if (typeof window === "undefined") return;
-        navigator.clipboard.writeText(window.location.href);
-        setCopied(true);
-      }}
-      className="text-xs text-[color:var(--color-mid)] transition-colors hover:text-[color:var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 rounded-sm"
-    >
-      {copied ? "copied" : "copy link"}
-    </button>
+    <div className="flex flex-col items-end gap-2">
+      <button
+        type="button"
+        onClick={copyLink}
+        disabled={copy.status === "copying"}
+        className="text-xs text-[color:var(--color-mid)] transition-colors hover:text-[color:var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 rounded-sm"
+      >
+        {copy.status === "copied" ? "copied" : copy.status === "copying" ? "copying…" : "copy link"}
+      </button>
+      <span role="status" className="sr-only">
+        {copy.status === "copied" && "Link copied."}
+        {copy.status === "manual" && "Automatic copy unavailable. Select and copy the link manually."}
+      </span>
+      {copy.status === "manual" && (
+        <label className="flex w-56 max-w-[60vw] flex-col gap-1 text-xs text-[color:var(--color-mid)]">
+          Copy link manually
+          <input
+            type="url"
+            value={copy.url}
+            readOnly
+            onFocus={(event) => event.currentTarget.select()}
+            className="w-full rounded-sm border border-[color:var(--color-line)] bg-transparent px-2 py-1 text-[color:var(--color-text)] focus-visible:outline-2 focus-visible:outline-zinc-400"
+          />
+        </label>
+      )}
+    </div>
   );
 }
 
