@@ -1,5 +1,3 @@
-"use client";
-
 import { SoundLink } from "@/components/ui/SoundLink";
 import { curatedItems } from "@/lib/curated";
 

@@ -1,32 +1,19 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { SoundLink } from "@/components/ui/SoundLink";
-import { getCuratedItem } from "@/lib/curated";
+import { depthSrc, normalSrc, type CuratedItem } from "@/lib/curated";
+import { CuratedPreview } from "./CuratedPreview";
 import { IndexList } from "./IndexList";
 import { SpecSheet } from "./SpecSheet";
 
-// Canvas is WebGL: never SSR it.
-const CuratedCanvas = dynamic(
-  () => import("./CuratedCanvas").then((m) => m.CuratedCanvas),
-  { ssr: false },
-);
-
-export function CuratedView() {
-  const params = useSearchParams();
-  const slug = params.get("item");
-  const item = getCuratedItem(slug) ?? null;
-  const reducedMotion = useReducedMotion();
-
+export function CuratedView({ item }: { item?: CuratedItem }) {
   return (
     <main className="relative min-h-screen" style={{ background: "var(--bg-base)" }}>
       {item && (
-        <div className="pointer-events-none fixed inset-0 z-0">
-          <CuratedCanvas item={item} reducedMotion={reducedMotion} />
-        </div>
+        <CuratedPreview
+          key={item.slug}
+          name={item.name}
+          textures={[item.image, depthSrc(item), normalSrc(item)]}
+        />
       )}
 
       <div className="relative z-10 mx-auto max-w-xl px-6 py-16">

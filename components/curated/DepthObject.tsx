@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
-import { Group, MathUtils } from "three";
-import type { CuratedItem } from "@/lib/curated";
-import { depthSrc, normalSrc } from "@/lib/curated";
+import { Group, LoadingManager, MathUtils, TextureLoader, type Texture } from "three";
+import type { CuratedTextures } from "@/lib/curated";
 
 /**
  * Track the pointer at the WINDOW level (normalized to -1..1), independent of
@@ -27,24 +25,44 @@ function useWindowPointer() {
 }
 
 export function DepthObject({
-  item,
+  textures,
+  onReady,
+  onUnavailable,
   reducedMotion = false,
 }: {
-  item: CuratedItem;
+  textures: CuratedTextures;
+  onReady: () => void;
+  onUnavailable: () => void;
   reducedMotion?: boolean;
 }) {
   const group = useRef<Group>(null);
   const pointer = useWindowPointer();
-  const [map, displacementMap, normalMap] = useTexture([
-    item.image,
-    depthSrc(item),
-    normalSrc(item),
-  ]);
+  const [maps, setMaps] = useState<Texture[] | null>(null);
 
-  // Fit the plane to the texture's aspect ratio (assumes square-ish source;
-  // scale X by aspect so the object isn't stretched).
-  const image = map.image as HTMLImageElement | undefined;
-  const aspect = image && image.height ? image.width / image.height : 1;
+  useEffect(() => {
+    const manager = new LoadingManager();
+    const loader = new TextureLoader(manager);
+    const loaded = textures.map((texture) => loader.load(texture));
+    let active = true;
+
+    manager.onLoad = () => {
+      if (active) setMaps(loaded);
+    };
+    manager.onError = () => {
+      if (!active) return;
+      active = false;
+      onUnavailable();
+    };
+
+    return () => {
+      active = false;
+      for (const texture of loaded) texture.dispose();
+    };
+  }, [textures, onUnavailable]);
+
+  useEffect(() => {
+    if (maps) onReady();
+  }, [maps, onReady]);
 
   useFrame(() => {
     if (!group.current) return;
@@ -58,6 +76,11 @@ export function DepthObject({
     group.current.rotation.y = MathUtils.lerp(group.current.rotation.y, targetY, 0.08);
     group.current.rotation.x = MathUtils.lerp(group.current.rotation.x, targetX, 0.08);
   });
+
+  if (!maps) return null;
+  const [map, displacementMap, normalMap] = maps;
+  const image = map.image as HTMLImageElement;
+  const aspect = image.width / image.height;
 
   return (
     <group ref={group}>

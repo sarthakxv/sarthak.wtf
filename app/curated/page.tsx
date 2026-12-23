@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { Suspense } from "react";
 import { CuratedView } from "@/components/curated/CuratedView";
+import { getCuratedItem } from "@/lib/curated";
 
 export const metadata: Metadata = pageMetadata({
   title: "Curated | Sarthak Verma",
@@ -9,10 +9,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/curated",
 });
 
-export default function CuratedPage() {
-  return (
-    <Suspense fallback={null}>
-      <CuratedView />
-    </Suspense>
-  );
+export default async function CuratedPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ item?: string | string[] }>;
+}) {
+  const { item } = await searchParams;
+  const slug = Array.isArray(item) ? item[0] : item;
+  return <CuratedView item={getCuratedItem(slug)} />;
 }

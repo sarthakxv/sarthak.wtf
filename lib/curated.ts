@@ -12,6 +12,8 @@ export type CuratedItem = {
   draft?: boolean;
 };
 
+export type CuratedTextures = [image: string, depth: string, normal: string];
+
 export const curatedItems: CuratedItem[] = data.filter((item: CuratedItem) => !item.draft);
 
 export function getCuratedItem(slug: string | null | undefined): CuratedItem | undefined {

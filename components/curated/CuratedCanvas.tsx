@@ -1,20 +1,43 @@
 "use client";
 
-import { Suspense } from "react";
+import { useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Float } from "@react-three/drei";
-import type { CuratedItem } from "@/lib/curated";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { CuratedTextures } from "@/lib/curated";
 import { DepthObject } from "./DepthObject";
 
 export function CuratedCanvas({
-  item,
-  reducedMotion = false,
+  textures,
+  onReady,
+  onUnavailable,
 }: {
-  item: CuratedItem;
-  reducedMotion?: boolean;
+  textures: CuratedTextures;
+  onReady: () => void;
+  onUnavailable: () => void;
 }) {
+  const reducedMotion = useReducedMotion();
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const element = canvas.current;
+    element?.addEventListener("webglcontextlost", onUnavailable);
+    return () => element?.removeEventListener("webglcontextlost", onUnavailable);
+  }, [onUnavailable]);
+
+  const object = (
+    <DepthObject
+      textures={textures}
+      onReady={onReady}
+      onUnavailable={onUnavailable}
+      reducedMotion={reducedMotion}
+    />
+  );
+
   return (
     <Canvas
+      ref={canvas}
+      aria-hidden="true"
       className="!absolute inset-0"
       frameloop={reducedMotion ? "demand" : "always"}
       dpr={[1, 2]}
@@ -24,22 +47,18 @@ export function CuratedCanvas({
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 4, 5]} intensity={1.4} />
       <directionalLight position={[-4, 1, 2]} intensity={0.5} />
-      <Suspense fallback={null}>
-        {reducedMotion ? (
-          <DepthObject item={item} reducedMotion />
-        ) : (
-          <Float speed={1.2} rotationIntensity={0.15} floatIntensity={0.3}>
-            <DepthObject item={item} />
-          </Float>
-        )}
-        <ContactShadows
-          position={[0, -1.6, 0]}
-          opacity={0.35}
-          scale={6}
-          blur={2.5}
-          far={3}
-        />
-      </Suspense>
+      {reducedMotion ? object : (
+        <Float speed={1.2} rotationIntensity={0.15} floatIntensity={0.3}>
+          {object}
+        </Float>
+      )}
+      <ContactShadows
+        position={[0, -1.6, 0]}
+        opacity={0.35}
+        scale={6}
+        blur={2.5}
+        far={3}
+      />
     </Canvas>
   );
 }
