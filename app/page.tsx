@@ -211,10 +211,10 @@ export default function Home() {
                   }
                 />
               ))}
-              <Row
+              {/* <Row
                 left={<span className="text-[color:var(--ink-fg)]">curated supply</span>}
                 right={<SoundLink href="/curated" target="_blank" rel="noopener noreferrer" sound="click" on="click" className={linkClass}>view</SoundLink>}
-              />
+              /> */}
             </ul>
           </section>
 
