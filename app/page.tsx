@@ -61,32 +61,12 @@ export default function Home() {
           >
             Currently building{" "}
             <SoundLink
-              href="https://calls.money"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              calls.money
-            </SoundLink>
-            {" & "}
-            <SoundLink
               href="https://gigaprowl.com"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
             >
-              gigaprowl
-            </SoundLink>
-            {" · "}
-            <SoundLink
-              href="/resume.pdf"
-              nativeNavigation
-              sound="click"
-              on="click"
-              className={`inline-flex items-center gap-0.5 ${linkClass}`}
-            >
-              Resume
-              <ArrowUpRightIcon size={11} weight="regular" aria-hidden className="translate-y-[1px]" />
+              Gigaprowl
             </SoundLink>
           </p>
 
@@ -107,13 +87,23 @@ export default function Home() {
             >
               Vyne House
             </SoundLink>
-            , a 3-week builder residency in Goa within Edge City.
+            , a 3-week builder residency in Goa.
           </p>
           <p
             className="fade-in mt-4 text-pretty text-sm leading-relaxed text-[color:var(--ink-mid)]"
             style={{ animationDelay: "50ms" }}
           >
-            Away from code, I degen and play poker.
+            Looking to join chad teams{" · "}
+            <SoundLink
+              href="/resume.pdf"
+              nativeNavigation
+              sound="click"
+              on="click"
+              className={`inline-flex items-center gap-0.5 ${linkClass}`}
+            >
+              Resume
+              <ArrowUpRightIcon size={11} weight="regular" aria-hidden className="translate-y-[1px]" />
+            </SoundLink>
           </p>
           <p
             className="fade-in mt-4 text-pretty text-sm leading-relaxed text-[color:var(--ink-mid)]"
@@ -193,12 +183,10 @@ export default function Home() {
                   left={<span className="text-[color:var(--ink-fg)]">{item.title}</span>}
                   right={
                     <span className="inline-flex gap-3">
-                      {"github" in item && item.github ? (
+                      {"github" in item && item.github && (
                         <a href={item.github} target="_blank" rel="noopener noreferrer" className={linkClass} aria-label={`${item.title} on GitHub`}>
                           github
                         </a>
-                      ) : item.href !== "/stash" && (
-                        <span role="link" aria-disabled="true" className={unavailableLinkClass}>github</span>
                       )}
                       {"href" in item && item.href ? (
                         <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
